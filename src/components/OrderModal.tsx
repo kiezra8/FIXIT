@@ -1,14 +1,14 @@
-import React from 'react';
+import * as React from 'react';
 import { X, MessageCircle, Phone } from 'lucide-react';
 import styles from './OrderModal.module.css';
 
-export interface OrderModalProps {
+interface OrderModalProps {
   category: string;
   location: string;
   onClose: () => void;
 }
 
-export const OrderModal = ({ category, location, onClose }: OrderModalProps) => {
+const OrderModal = ({ category, location, onClose }: OrderModalProps) => {
   const phoneNumber = '+256702370441';
   const message = `Hello! I would like to order a ${category} service${location ? ` near ${location}` : ''}.`;
   
@@ -22,9 +22,9 @@ export const OrderModal = ({ category, location, onClose }: OrderModalProps) => 
   };
 
   return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modal} onClick={(e: React.MouseEvent) => e.stopPropagation()}>
-        <button className={styles.closeButton} onClick={onClose}>
+    <div className={styles.overlay} onClick={() => onClose()}>
+      <div className={styles.modal} onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}>
+        <button className={styles.closeButton} onClick={() => onClose()}>
           <X size={20} />
         </button>
         

@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import * as React from 'react';
 import { ShoppingCart } from 'lucide-react';
 import styles from './CategoryGrid.module.css';
-import { OrderModal } from './OrderModal';
+import OrderModal from './OrderModal';
 
 interface Category {
   id: number;
@@ -77,8 +77,8 @@ interface CategoryGridProps {
   location: string;
 }
 
-export const CategoryGrid = ({ location }: CategoryGridProps) => {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+const CategoryGrid = ({ location }: CategoryGridProps) => {
+  const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
 
   return (
     <section className={styles.grid}>
@@ -98,7 +98,7 @@ export const CategoryGrid = ({ location }: CategoryGridProps) => {
 
       {selectedCategory && (
         <OrderModal 
-          category={selectedCategory} 
+          category={selectedCategory!} 
           location={location} 
           onClose={() => setSelectedCategory(null)} 
         />
