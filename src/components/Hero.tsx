@@ -3,17 +3,17 @@ import styles from './Hero.module.css';
 
 const slides = [
   {
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1200&auto=format&fit=crop',
+    image: 'https://i.pinimg.com/736x/02/be/00/02be0044fe9059add0066b551cf3b758.jpg',
     title: 'Find Trusted Professionals Instantly',
     subtitle: 'Connecting you with verified experts for all your needs.'
   },
   {
-    image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop',
+    image: 'https://i.pinimg.com/1200x/88/c8/c3/88c8c326acfdb9e5e4861dafb68f4622.jpg',
     title: 'Fast Repairs at Your Doorstep',
     subtitle: 'Quick and reliable service right when you need it.'
   },
   {
-    image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1200&auto=format&fit=crop',
+    image: 'https://i.pinimg.com/1200x/9b/49/7d/9b497df3cd94d7872eb05882b52dc4d1.jpg',
     title: 'Book Skilled Experts Near You',
     subtitle: 'From plumbers to electricians, we have got you covered.'
   }

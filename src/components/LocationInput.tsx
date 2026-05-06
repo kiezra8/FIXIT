@@ -1,3 +1,4 @@
+import { ChangeEvent } from 'react';
 import { MapPin, Navigation } from 'lucide-react';
 import styles from './LocationInput.module.css';
 
@@ -21,9 +22,10 @@ export default function LocationInput({ location, setLocation }: LocationInputPr
           className={styles.input}
           placeholder="Enter your location..."
           value={location}
-          onChange={(e) => setLocation(e.target.value)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setLocation(e.target.value)}
         />
         <button 
+          type="button"
           className={styles.detectButton} 
           onClick={handleDetect}
           aria-label="Detect Location"

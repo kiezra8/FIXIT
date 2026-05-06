@@ -1,7 +1,7 @@
-import * as React from 'react';
-import { ShoppingCart } from 'lucide-react';
+import { useState, MouseEvent } from 'react';
+import { ShoppingCart, X, MessageCircle, Phone } from 'lucide-react';
 import styles from './CategoryGrid.module.css';
-import OrderModal from './OrderModal';
+import modalStyles from './OrderModal.module.css';
 
 interface Category {
   id: number;
@@ -73,12 +73,57 @@ const categories: Category[] = [
   }
 ];
 
+interface OrderModalProps {
+  category: string;
+  location: string;
+  onClose: () => void;
+}
+
+const OrderModal = ({ category, location, onClose }: OrderModalProps) => {
+  const phoneNumber = '+256702370441';
+  const message = `Hello! I would like to order a ${category} service${location ? ` near ${location}` : ''}.`;
+  
+  const handleWhatsApp = () => {
+    const url = `https://wa.me/${phoneNumber.replace('+', '')}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  };
+
+  const handleCall = () => {
+    window.location.href = `tel:${phoneNumber}`;
+  };
+
+  return (
+    <div className={modalStyles.overlay} onClick={() => onClose()}>
+      <div className={modalStyles.modal} onClick={(e: MouseEvent<HTMLDivElement>) => e.stopPropagation()}>
+        <button type="button" className={modalStyles.closeButton} onClick={() => onClose()}>
+          <X size={20} />
+        </button>
+        
+        <h2 className={modalStyles.title}>Order {category}</h2>
+        <p className={modalStyles.subtitle}>Choose how you want to connect with our expert</p>
+        
+        <div className={modalStyles.options}>
+          <button type="button" className={`${modalStyles.optionButton} ${modalStyles.whatsapp}`} onClick={handleWhatsApp}>
+            <MessageCircle size={24} />
+            Contact via WhatsApp
+          </button>
+          
+          <button type="button" className={`${modalStyles.optionButton} ${modalStyles.call}`} onClick={handleCall}>
+            <Phone size={24} />
+            Call Directly
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 interface CategoryGridProps {
   location: string;
 }
 
-const CategoryGrid = ({ location }: CategoryGridProps) => {
-  const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
+export const CategoryGrid = ({ location }: CategoryGridProps) => {
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   return (
     <section className={styles.grid}>
@@ -88,17 +133,17 @@ const CategoryGrid = ({ location }: CategoryGridProps) => {
           <div className={styles.content}>
             <h3 className={styles.title}>{category.title}</h3>
             <p className={styles.description}>{category.description}</p>
-            <button className={styles.orderButton} onClick={() => setSelectedCategory(category.title)}>
-              <ShoppingCart size={16} />
+            <button type="button" className={styles.orderButton} onClick={() => setSelectedCategory(category.title)}>
+              <ShoppingCart size={16} aria-hidden="true" />
               Order Now
             </button>
           </div>
         </div>
       ))}
 
-      {selectedCategory && (
+      {selectedCategory !== null && (
         <OrderModal 
-          category={selectedCategory!} 
+          category={selectedCategory} 
           location={location} 
           onClose={() => setSelectedCategory(null)} 
         />
